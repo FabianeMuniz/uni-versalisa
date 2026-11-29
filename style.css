@@ -46,16 +46,40 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 500;}
 .hero h1, .section-heading h1, .about-copy h1 { margin: 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.18; color: #171a15; }
 .hero-subtitle { color: var(--muted); margin: 10px 0 0; font-size: 16px; }
 .product-grid { width: min(1250px, 88%); margin: 0 auto 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 22px; }
-.product-card { overflow: hidden; border: 1px solid rgba(80, 65, 45, .12); border-radius: 12px; background: rgba(255, 252, 245, .48); transition: transform .2s, box-shadow .2s; }
+.product-card { 
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden; 
+  border: 1px solid rgba(80, 65, 45, .12); 
+  border-radius: 12px; 
+  background: rgba(255, 252, 245, .48); 
+  transition: transform .2s, box-shadow .2s; 
+}
 .product-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(40,39,37,.08); }
 .product-image { width: 100%; aspect-ratio: 1.22 / 1; display: block; object-fit: cover; background: #dfd1ba; }
-.product-info { padding: 12px 15px 14px; }
+.product-info { 
+  padding: 12px 15px 14px;
+  display: flex;
+  flex-direction: column;
+  flex: 1; 
+}
 .product-title { font: 500 17px/1.3 var(--serif); margin: 0 0 6px; }
 .product-description { color: #625e56; font-size: 12px; line-height: 1.6; margin: 0; min-height: 38px; }
-.product-price { font: 500 16px var(--serif); margin: 8px 0 10px; color: #181914; }
+.product-price { 
+  font: 500 16px var(--serif); 
+  margin: 8px 0 10px; 
+  color: #181914;
+  /* esse empurra o preço e botões para o final */
+  margin-top: auto;
+  padding-top: 12px;
+}
 .button-link { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 24px; padding: 10px 16px; background: var(--green); color: #fffaf0; text-decoration: none; font-size: 11px; min-height: 36px; transition: background .2s; }
 .button-link:hover { background: var(--terracotta); }
-.product-info .button-link { width: 100%; margin-bottom: 4px; }
+.product-info .button-link { 
+  width: 100%; 
+  margin-top: 8px;
+  margin-bottom: 4px; }
 .section-heading { text-align: center; padding: 45px 20px 28px; }
 .section-heading .eyebrow { margin: 0 0 8px; }
 .section-heading p:last-child { color: var(--muted); }
@@ -456,76 +480,142 @@ body.modal-open {
 }
 
 /* Adaptação para celular */
-@media (max-width: 768px) {
+/* =====================================
+   RESPONSIVIDADE - BANNERS
+===================================== */
+
+/* Tablets */
+@media (max-width: 650px) {
+
+  /* CABEÇALHO VERDE MAIS FINO */
+  .site-header {
+    min-height: 0;
+    height: 76px;
+    padding: 5px 5%;
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+
+  .brand {
+    gap: 5px;
+  }
+
+  .brand-sun {
+    width: 55px;
+    height: 55px;
+  }
+
+  .brand-name {
+    font-size: 24px;
+    line-height: 1;
+  }
+
+  .brand-tagline {
+    font-size: 6px;
+    margin-top: 4px;
+    letter-spacing: 1px;
+  }
+
+  .menu-toggle {
+    padding: 6px 9px;
+    font-size: 18px;
+  }
+
+  /* BANNER OCUPANDO TODA A LARGURA */
   .banner-carousel {
-    border-radius: 8px;
-    margin-bottom: 28px;
+    position: relative;
+    width: 100vw;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 5;
+    margin-left: calc(50% - 50vw);
+    margin-right: 0;
+    margin-top: 0;
+    margin-bottom: 25px;
+    border-radius: 0;
+    overflow: hidden;
+  }
+
+  .banner-track {
+    width: 100%;
+    height: 100%;
   }
 
   .banner-slide {
-    aspect-ratio: 4 / 3;
-    background-size: contain;
-    background-color: var(--sand, #F0E8D9);
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    padding: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
   }
 
   .banner-arrow {
     width: 32px;
     height: 32px;
-    font-size: 23px;
+    font-size: 22px;
   }
 
   .banner-prev {
-    left: 8px;
+    left: 10px;
   }
 
   .banner-next {
-    right: 8px;
+    right: 10px;
   }
 
   .banner-indicators {
-    bottom: 8px;
+    bottom: 7px;
+  }
+
+    /* Menu fechado */
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+
+    background: var(--green);
+    padding: 10px 6% 18px;
+
+    box-sizing: border-box;
+    z-index: 101;
+
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.18);
+  }
+
+  /* Menu aberto */
+  .main-nav.open {
+    display: flex;
+  }
+
+  /* Links */
+  .main-nav .nav-link {
+    display: block;
+    width: 100%;
+    padding: 14px 5px;
+
+    text-align: left;
+    color: var(--cream);
+
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(240, 232, 217, 0.2);
+
+    font-size: 14px;
+  }
+
+  .main-nav .nav-link:hover,
+  .main-nav .nav-link.active {
+    color: var(--sand);
+    border-bottom: 1px solid var(--terracotta);
   }
 }
-
-@keyframes bannerFade {
-  from { opacity: .5; }
-  to { opacity: 1; }
-}
-
-@media (max-width: 650px) {
-  .banner-carousel {
-    border-radius: 10px;
-    margin-bottom: 32px;
-  }
-
-  .banner-slide {
-    min-height: 360px;
-    padding: 40px 48px;
-    background-position: center;
-  }
-
-  .banner-content h1,
-  .banner-content h2 {
-    font-size: 2rem;
-  }
-
-  .banner-content p {
-    font-size: .9rem;
-  }
-
-  .banner-prev {
-    left: 8px;
-  }
-
-  .banner-next {
-    right: 8px;
-  }
-
-  .banner-arrow {
-    width: 32px;
-    height: 32px;
-    font-size: 24px;
-  }
-}
-
-
