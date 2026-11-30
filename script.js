@@ -452,7 +452,7 @@ const products = [
     price: 150.00,
     images: [
       "image/acessorios/acessorios-portajoiaflordavida.png",
-      "image/acessorios/acessorios-portajoiaflordavida.png",
+      "image/acessorios/acessorios-portajoiaflordavida2.png",
     ]
   },
   {
@@ -463,6 +463,7 @@ const products = [
     price: 100.00,
     images: [
       "image/acessorios/acessorios-portajoiachamavioleta.png",
+      "image/acessorios/acessorios-portajoiachamavioleta2.png",
     ]
   },
   {
@@ -472,7 +473,7 @@ const products = [
     details: "Caixa de 20 cm x 11 cm, feita à mão. Obra exclusiva que reage à luz UV.",
     price: 150.00,
     images: [
-      "image/acessorios/acessorios-portajoiaTesserato.png",
+      "image/acessorios/acessorios-portajoiatesserato.png",
     ]
   },
   {
